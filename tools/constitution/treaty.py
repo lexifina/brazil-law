@@ -21,6 +21,7 @@ so no checkout is needed).
    is pushed.
 """
 import argparse
+import collections
 import datetime as dt
 import hashlib
 import html
@@ -46,9 +47,35 @@ TREATIES = {
                   ('PROTOCOLO FACULTATIVO À CONVENÇÃO SOBRE OS DIREITOS DAS PESSOAS COM DEFICIÊNCIA',
                    'protocolo-facultativo', 18)],
     },
+    'marrakesh': {
+        'url': 'https://www2.camara.leg.br/legin/fed/decret/2018/'
+               'decreto-9522-8-outubro-2018-787228-publicacaooriginal-156549-pe.html',
+        'sha256': '00adea27b89c5c803cd7303d5fd45ee7f5e99176d944d46b32087d017d1815cd',
+        'folder': 'international/tratado-de-marraqueche',
+        'title': 'Tratado de Marraqueche para Facilitar o Acesso a Obras Publicadas às Pessoas Cegas, com Deficiência '
+                 'Visual ou com Outras Dificuldades para Ter Acesso ao Texto Impresso',
+        'decree': 'Decreto nº 9.522, de 8 de outubro de 2018', 'email': 'decreto-9522-2018',
+        'published': '2018-10-09', 'dou': 'Diário Oficial da União, Seção 1, 9/10/2018, p. 1',
+        'approval': 'Decreto Legislativo nº 261, de 25 de novembro de 2015 (procedimento do § 3º do art. 5º)',
+        'parts': [('Marraqueche, 17 a 28 de junho de 2013', '', 22)],
+    },
+    'racism': {
+        'url': 'https://www2.camara.leg.br/legin/fed/decret/2022/'
+               'decreto-10932-10-janeiro-2022-792226-publicacaooriginal-164370-pe.html',
+        'sha256': '4c21275aa2d3fb9cc4660348e2aa4d7cb063b4d78165b5fca7509488fdabe004',
+        'folder': 'international/convencao-interamericana-contra-o-racismo',
+        'title': 'Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de '
+                 'Intolerância',
+        'decree': 'Decreto nº 10.932, de 10 de janeiro de 2022', 'email': 'decreto-10932-2022',
+        'published': '2022-01-11', 'dou': 'Diário Oficial da União, Seção 1, 11/1/2022, p. 1',
+        'approval': 'Decreto Legislativo nº 1, de 18 de fevereiro de 2021 (procedimento do § 3º do art. 5º)',
+        'parts': [('CONVENÇÃO INTERAMERICANA CONTRA O RACISMO, A DISCRIMINAÇÃO RACIAL E', '', 22)],
+    },
 }
 MARK = re.compile(r'^(?:[a-zA-Z]{1,2}|[ivxlcIVXLC]+|\d{1,2})\)$')
 WORD = re.compile(r'\w+')
+# an article heading: a whole line "Artigo 1º", or the marked unit "\x00Artigo 1\x01Propósito"
+ART = re.compile(r'^(?:\x00)?(Artigo (\d+)º?)(?:\x01(.*))?$')
 
 
 def text_lines(page: str) -> list:
@@ -96,23 +123,49 @@ def main() -> None:
     files = {'decreto.md': f'# {T["decree"]}\n' + '\n'.join(lines[:starts[0]]) + '\n'}
     for k, (title, sub, n) in enumerate(T['parts']):
         seg = lines[starts[k]:starts[k + 1] if k + 1 < len(starts) else len(lines)]
-        heads = [i for i, l in enumerate(seg) if l.startswith('\x00')]
-        nums = [int(seg[i][1:].split('\x01')[0].split()[1]) for i in heads]
+        prefix = f'{sub}/' if sub else ''
+        # footnotes printed after the instrument ("Notas de rodapé") go to notas.md
+        if 'Notas de rodapé' in seg:
+            x = seg.index('Notas de rodapé')
+            files[f'{prefix}notas.md'] = '\n'.join(['# ' + seg[x], *seg[x + 1:]]) + '\n'
+            seg = seg[:x]
+        # chapter headings ("CAPÍTULO I" and the line naming it) go to titulos.md, with the article they precede
+        chap, titulos = set(), []
+        for i, l in enumerate(seg):
+            if re.match(r'^CAP[ÍI]TULO [IVXLC]+$', l):
+                chap |= {i, i + 1}
+        heads = [i for i, l in enumerate(seg) if ART.match(l)]
+        nums = [int(ART.match(seg[i]).group(2)) for i in heads]
         if nums != list(range(1, n + 1)):
             sys.exit(f'{title}: articles {nums[:5]}... not 1..{n}')
-        prefix = f'{sub}/' if sub else ''
-        files[f'{prefix}preambulo.md'] = '\n'.join([f'# {seg[0]}', *seg[1:heads[0]]]) + '\n'
+        files[f'{prefix}preambulo.md'] = '\n'.join([f'# {seg[0]}', *[l for k, l in enumerate(seg[1:heads[0]], 1)
+                                                                      if k not in chap]]) + '\n'
+        first = [seg[k] for k in sorted(chap) if k < heads[0]]
+        if first:
+            titulos.append(f'{" ".join(first)} (antes do Artigo 1)')
         for m, i in enumerate(heads):
-            label, _, head = seg[i][1:].partition('\x01')
-            body = seg[i + 1:heads[m + 1] if m + 1 < len(heads) else len(seg)]
-            files[f'{prefix}art-{nums[m]:03d}.md'] = '\n'.join([f'# {label}', *([head.strip()] if head.strip() else []),
+            mm = ART.match(seg[i])
+            label, head = mm.group(1), (mm.group(3) or '').strip()
+            end = heads[m + 1] if m + 1 < len(heads) else len(seg)
+            body = [l for k, l in enumerate(seg[i + 1:end], i + 1) if k not in chap]
+            nxt = [seg[k] for k in sorted(chap) if i < k < end]
+            if nxt:
+                titulos.append(f'{" ".join(nxt)} (antes do Artigo {nums[m] + 1})')
+            if mm.group(3) is None and body and len(body[0]) < 80 and not re.search(r'[.;:,]$', body[0]) \
+                    and not re.match(r'^[(\d]', body[0]):
+                head, body = body[0], body[1:]  # a plain "Artigo 1º" with its heading on the next line
+            files[f'{prefix}art-{nums[m]:03d}.md'] = '\n'.join([f'# {label}', *([head] if head else []),
                                                                  *body]) + '\n'
-    want = WORD.findall(' '.join(lines))
-    got = WORD.findall(' '.join(files.values()).replace('# ' + T['decree'], '', 1))
-    got_plain = [w for w in got]
+        if titulos:
+            files[f'{prefix}titulos.md'] = '# Capítulos\n' + '\n'.join(titulos) + '\n'
+    want = collections.Counter(WORD.findall(' '.join(lines)))
+    got_plain = collections.Counter(WORD.findall(' '.join(files.values()).replace('# ' + T['decree'], '', 1)))
+    for t in (files.get('titulos.md', ''), files.get('protocolo-facultativo/titulos.md', '')):
+        got_plain -= collections.Counter(WORD.findall(' '.join(re.findall(r'\(antes do Artigo \d+\)', t))))
+        got_plain -= collections.Counter(['Capítulos'] if t else [])
     if got_plain != want:
         sys.exit(f'the words written differ from the page ({len(got_plain)} vs {len(want)})')
-    counts = ', '.join(f'{t.split()[0].capitalize()} {n} artigos' for t, _, n in T['parts'])
+    counts = ', '.join(f'{sub or "tratado"}: {n} artigos' for _, sub, n in T['parts'])
     files['README.md'] = (
         f'# {T["title"]}\n\n'
         f'Texto de referência: tratado aprovado pelo Congresso Nacional pelo {T["approval"]}, por isso equivalente a '
@@ -123,7 +176,7 @@ def main() -> None:
         f'- Ficheiros: `decreto.md` (o decreto), e por instrumento o preâmbulo e um ficheiro por artigo ({counts}).\n'
         '- Reproduzir: `python -X utf8 tools/constitution/treaty.py --repo . --src DIR --treaty '
         f'{a.treaty} --commit`.\n')
-    print(f'{a.treaty}: {len(files)} files; {len(got_plain)}/{len(want)} words match')
+    print(f'{a.treaty}: {len(files)} files; {sum(got_plain.values())}/{sum(want.values())} words match')
     git = lambda *x, env=None, inp=None: subprocess.run(['git', '-C', str(a.repo), *x], check=True, capture_output=True,
                                                          env=env, input=inp).stdout.decode('utf-8').strip()
     out = Path(tempfile.mkdtemp())
