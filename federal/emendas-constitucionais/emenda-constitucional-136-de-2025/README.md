@@ -1,0 +1,5 @@
+# Emenda Constitucional nº 136 de 09/09/2025
+
+Altera a Constituição Federal, o Ato das Disposições Constitucionais Transitórias e a Emenda Constitucional nº 113, de 8 de dezembro de 2021, a fim de instituir limite para o pagamento de precatórios pelos Estados, pelo Distrito Federal e pelos Municípios e de estipular novo prazo de parcelamento especial de débitos dos Estados, dos Municípios e do Distrito Federal com seus regimes próprios de previdência social e dos Municípios com o Regime Geral de Previdência Social; e dá outras providências.
+
+Text as originally published (Diário Oficial da União  de 10/09/2025), from the Senado Federal's Legislação Federal: <https://legis.senado.leg.br/norma/41412162/publicacao/41413570>; detail <https://legis.senado.leg.br/dadosabertos/legislacao/41412162>; official publication <https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=5&data=10/09/2025>. One file per article of the amendment (art-NNN.md), quoted constitutional text included; preambulo.md holds the enacting formula. Brasília, 9 de setembro de 2025.

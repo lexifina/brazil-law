@@ -1,0 +1,5 @@
+# Emenda Constitucional nº 87 de 16/04/2015
+
+Altera o § 2º do art. 155 da Constituição Federal e inclui o art. 99 no Ato das Disposições Constitucionais Transitórias, para tratar da sistemática de cobrança do imposto sobre operações relativas à circulação de mercadorias e sobre prestações de serviços de transporte interestadual e intermunicipal e de comunicação incidente sobre as operações e prestações que destinem bens e serviços a consumidor final, contribuinte ou não do imposto, localizado em outro Estado.
+
+Text as originally published (Diário Oficial da União  de 17/04/2015), from the Senado Federal's Legislação Federal: <https://legis.senado.leg.br/norma/540690/publicacao/15612684>; detail <https://legis.senado.leg.br/dadosabertos/legislacao/540690>; official publication <https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=1&pagina=2&data=17/04/2015>. One file per article of the amendment (art-NNN.md), quoted constitutional text included; preambulo.md holds the enacting formula. Brasília, em 16 de abril de 2015

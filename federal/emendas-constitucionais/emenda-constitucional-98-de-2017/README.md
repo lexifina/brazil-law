@@ -1,0 +1,5 @@
+# Emenda Constitucional nº 98 de 06/12/2017
+
+Altera o art. 31 da Emenda Constitucional nº 19, de 4 de junho de 1998, para prever a inclusão, em quadro em extinção da administração pública federal, de servidor público, de integrante da carreira de policial, civil ou militar, e de pessoa que haja mantido relação ou vínculo funcional, empregatício, estatutário ou de trabalho com a administração pública dos ex-Territórios ou dos Estados do Amapá ou de Roraima, inclusive suas prefeituras, na fase de instalação dessas unidades federadas, e dá outras providências.
+
+Text as originally published (Diário Oficial da União  de 11/12/2017), from the Senado Federal's Legislação Federal: <https://legis.senado.leg.br/norma/26317161/publicacao/26317255>; detail <https://legis.senado.leg.br/dadosabertos/legislacao/26317161>; official publication <https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=2&data=11/12/2017>. One file per article of the amendment (art-NNN.md), quoted constitutional text included; preambulo.md holds the enacting formula. Brasília, em 6 de dezembro de 2017.

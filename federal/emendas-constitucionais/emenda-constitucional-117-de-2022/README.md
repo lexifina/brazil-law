@@ -1,0 +1,5 @@
+# Emenda Constitucional nº 117 de 05/04/2022
+
+Altera o art. 17 da Constituição Federal para impor aos partidos políticos a aplicação de recursos do fundo partidário na promoção e difusão da participação política das mulheres, bem como a aplicação de recursos desse fundo e do Fundo Especial de Financiamento de Campanha e a divisão do tempo de propaganda gratuita no rádio e na televisão no percentual mínimo de 30% (trinta por cento) para candidaturas femininas.
+
+Text as originally published (Diário Oficial da União  de 06/04/2022), from the Senado Federal's Legislação Federal: <https://legis.senado.leg.br/norma/35647460/publicacao/35649607>; detail <https://legis.senado.leg.br/dadosabertos/legislacao/35647460>; official publication <https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=1&data=06/04/2022>. One file per article of the amendment (art-NNN.md), quoted constitutional text included; preambulo.md holds the enacting formula. Brasília, em 5 de abril de 2022.

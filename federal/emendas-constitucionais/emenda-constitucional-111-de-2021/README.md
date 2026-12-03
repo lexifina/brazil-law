@@ -1,0 +1,5 @@
+# Emenda Constitucional nº 111 de 28/09/2021
+
+Altera a Constituição Federal para disciplinar a realização de consultas populares concomitantes às eleições municipais, dispor sobre o instituto da fidelidade partidária, alterar a data de posse de Governadores e do Presidente da República e estabelecer regras transitórias para distribuição entre os partidos políticos dos recursos do fundo partidário e do Fundo Especial de Financiamento de Campanha (FEFC) e para o funcionamento dos partidos políticos.
+
+Text as originally published (Diário Oficial da União  de 29/09/2021), from the Senado Federal's Legislação Federal: <https://legis.senado.leg.br/norma/34969552/publicacao/34970429>; detail <https://legis.senado.leg.br/dadosabertos/legislacao/34969552>; official publication <https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=1&data=29/09/2021>. One file per article of the amendment (art-NNN.md), quoted constitutional text included; preambulo.md holds the enacting formula. Brasília, em 28 de setembro de 2021.
