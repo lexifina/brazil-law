@@ -126,6 +126,12 @@ CAPÍTULO II
 DAS FORÇAS ARMADAS
 CAPÍTULO III
 DA SEGURANÇA PÚBLICA
+Seção I
+Disposições Gerais
+Seção II
+Do Sistema Único de Segurança Pública
+Seção III
+Do Sistema de Políticas Penais
 TÍTULO VI
 Da Tributação e do Orçamento
 CAPÍTULO I
