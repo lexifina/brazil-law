@@ -425,3 +425,5 @@ CF/88 · 126 versions, from 1988-10-05 (latest in force: 2026-12-03) · <https:/
 Latest change: Emenda Constitucional nº 142, de 3 de dezembro de 2026 (DOU 3.12.2026, edição extra), in force
 2026-12-03. Official text: <https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm> (sha256 `cc0e32a474b53f237934c5f5949afc6626bb12d8814f8b996d6803948a818cb5`); consolidated text: <https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm> (sha256
 `d146aee0d7955efe5e96f059cbb47ab41646fe88d820d9eca12e174652231655`), retrieved 2026-12-10. Recreated by `tools/constitution/append.py`.
+
+`notes.json` holds the Planalto statutory notes (Redação dada / Incluído / Revogado / Vide) for each provision of the text in force, from https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm.
