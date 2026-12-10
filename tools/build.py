@@ -792,7 +792,7 @@ _ACCESS = re.compile(r'(?i)cloud[f]lare|capt[c]ha|bot chal[l]enge|fire[w]all|rob
 _SENTENCE = re.compile(r'(?<=[.;!?])\s+(?=[A-Z`(\[*"¿¡])')
 BUILT = ("Lexifina reads the sources listed here and records each act's dated versions, and the laws that made each "
          "change, in one corpus file. `tools/build.py` writes this repository from that file, and the same corpus "
-         "always gives the same commit hashes; `REPRODUCE.md` gives the details and the checks. A model (Claude) wrote "
+         "always gives the same commit hashes; `REPRODUCE.md` gives the details and the checks. A model wrote "
          "Lexifina's code; it wrote no legal text, and no model runs when the history is built.")
 
 
@@ -800,7 +800,7 @@ BUILT = ("Lexifina reads the sources listed here and records each act's dated ve
 _STALE = re.compile(r'`REPRODUCE\.md` (?:lists|records) every|^Every command, tool version|'
                     r'^The same corpus always gives the same hashes\.$|'
                     r'^(?:The shared builder )?`tools/build\.py` (?:turns|writes)|'
-                    r'^A model \(Claude\) wrote the scripts; it wrote no legal text\.$|^No model runs when the history is built\.$')
+                    r'^A model(?: \(\w+\))? wrote the scripts; it wrote no legal text\.$|^No model runs when the history is built\.$')
 
 
 def _drop_access(text: str) -> str:
