@@ -129,6 +129,9 @@ def _ls(repo, commit: str, path: str) -> dict[str, str]:
     return out
 
 
+SPAN = re.compile(r'(?:(.*\S)\s+)?(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})?')
+
+
 def corrections(ref: str, repo=None) -> list[dict]:
     """The correction commits on ref, oldest first: {'commit', 'day', 'ranges': {act: (from, to or None)}, 'paths':
     {act: Act-path}, 'files': {act: {path: blob id, or None if removed}}}. An act's files are those its Files trailers
@@ -144,14 +147,15 @@ def corrections(ref: str, repo=None) -> list[dict]:
         if not h or 'correction' not in [k.strip() for k in kind.split('\x1f')]:
             continue
         ranges = {}
-        for line in cor.split('\x1f'):
-            parts = line.split()
-            if len(parts) == 2 and '..' in parts[1]:
-                a, _, b = parts[1].partition('..')
-                ranges[parts[0]] = (a, b or None)
+        given = [p.strip().rstrip('/') for p in apath.split('\x1f') if p.strip()]
+        for i, line in enumerate(c for c in cor.split('\x1f') if c.strip()):
+            # <act> <from>..<to>: the act's name may hold spaces ("Legal Notice 197 of 2006 2006-12-15.."); a bare
+            # <from>..<to> names the act by its Act-path. Other Corrects values (a commit, prose) give no range.
+            m = SPAN.fullmatch(line.strip())
+            if m and (m.group(1) or i < len(given)):
+                ranges[m.group(1) or given[i]] = (m.group(2), m.group(3) or None)
         acts = list(ranges)
         listed = [p.strip() for p in named.split('\x1f') if p.strip()]
-        given = [p.strip().rstrip('/') for p in apath.split('\x1f') if p.strip()]
         paths = {}
         for i, a in enumerate(acts):
             if i < len(given):
@@ -186,7 +190,9 @@ class Reader:
     def __init__(self, ref: str, repo=None, fixes: list[dict] | None = None, base=None):
         self.ref, self.repo = ref, repo
         self.fixes = corrections(ref, repo) if fixes is None else fixes
-        self.skip = {f['commit'] for f in self.fixes}
+        # A correction that names no <from>..<to> range (Corrects: <commit>, as romania-law appends them) restates a
+        # version with its own In-force day: it is read as an ordinary commit, as global-law's tools/law.py reads it.
+        self.skip = {f['commit'] for f in self.fixes if f['ranges']}
         self.alias = {p: a for f in self.fixes for a, p in f['paths'].items()}  # Act-path -> act name
         self.base = base or self._base
         self._rows: dict[str, list] = {}
